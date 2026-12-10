@@ -1,5 +1,5 @@
 from pathlib import Path
-import streamlit_app as st
+import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
@@ -8,7 +8,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# Remove Streamlit's default top padding and header so your portal fills the screen
 st.markdown(
     """
     <style>
@@ -25,7 +24,6 @@ html_code = (base_dir / "index.html").read_text(encoding="utf-8")
 css_code = (base_dir / "style.css").read_text(encoding="utf-8")
 js_code = (base_dir / "app.js").read_text(encoding="utf-8")
 
-# Inline style.css and app.js into index.html so Streamlit renders everything cleanly
 full_html = (
     html_code
     .replace('<link rel="stylesheet" href="style.css" />', f"<style>{css_code}</style>")
