@@ -1,0 +1,21 @@
+{
+  "name": "NoorLearn",
+  "short_name": "NoorLearn",
+  "description": "Lectures and courses from Al-Noor International",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf6ec",
+  "theme_color": "#0f4c4a",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

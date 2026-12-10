@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL Noor Learn — Al-Noor International & Ustazah Nighat Hashmi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="topbar">
+    <div class="brand-left" style="display:flex;align-items:center;gap:12px;">
+      <button type="button" id="menuToggle" class="icon-btn" aria-label="Toggle Menu">☰</button>
+      <a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <span style="font-size:1.25rem;font-weight:800;color:#1b433e;">AL Noor <span style="color:#c9a24b;">Learn</span></span>
+      </a>
+    </div>
+
+    <form id="searchForm" class="search-bar">
+      <input type="search" id="q" placeholder="Search Nighat Hashmi & Al-Noor lectures..." autocomplete="off" />
+      <button type="submit" aria-label="Search">🔍</button>
+    </form>
+
+    <div class="header-right" style="display:flex;align-items:center;gap:10px;">
+      <select id="channelFilter" aria-label="Filter by Channel">
+        <option value="all">All Official Channels</option>
+      </select>
+
+      <!-- Admin-Only "+ Create" Button -->
+      <button type="button" id="openUploadBtn" class="btn sm studio-upload-btn hidden">
+        ＋ Create
+      </button>
+
+      <!-- Admin Sign-In Trigger -->
+      <button type="button" id="openAdminPortalBtn" class="btn ghost sm admin-btn">
+        Admin Login
+      </button>
+
+      <!-- Student Guest Buttons -->
+      <div id="guestActions" style="display:flex;align-items:center;gap:8px;">
+        <button type="button" id="openLoginBtn" class="btn ghost sm">Log In</button>
+        <button type="button" id="openSignupBtn" class="btn primary sm">Sign Up</button>
+      </div>
+
+      <!-- Signed-In User Menu -->
+      <div id="userMenuWrap" class="user-menu-wrap hidden" style="position:relative;">
+        <button type="button" id="userAvatarBtn" class="avatar-btn" title="Account Menu">
+          <span id="userInitials">AN</span>
+        </button>
+        <div id="userDropdown" class="user-dropdown hidden">
+          <div class="ud-head">
+            <strong id="udName">Student</strong>
+            <small id="udEmail">user@example.com</small>
+          </div>
+          <button type="button" id="openProfileBtn">Profile & Progress</button>
+          <button type="button" data-view-jump="saved">Saved Lectures</button>
+          <button type="button" data-view-jump="notes">My Study Notes</button>
+          <button type="button" id="logoutBtn" style="color:#b91c1c;">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <div class="layout">
+    <!-- PROFESSIONAL TEXT-ONLY SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <nav class="nav-group" aria-label="Main Navigation">
+        <button type="button" class="nav-item dashboard-item active" data-view="home">Dashboard</button>
+        <button type="button" class="nav-item" data-view="latest">Latest Videos</button>
+        <button type="button" class="nav-item" data-view="courses">Structured Courses</button>
+        <button type="button" class="nav-item" data-view="related">Related Al-Noor Talks</button>
+      </nav>
+
+      <!-- ADMIN SECTION (Visible ONLY when Admin is signed in) -->
+      <div id="adminSidebarSection" class="hidden">
+        <div class="nav-divider"></div>
+        <div class="nav-label gold-label">Admin's Workspace</div>
+        <nav class="nav-group" aria-label="Admin Workspace">
+          <button type="button" id="adminCreateNav" class="nav-item">Create / Post Video</button>
+          <button type="button" class="nav-item" data-view="admin_planner">Schedule & Planner</button>
+          <button type="button" class="nav-item" data-view="my_uploads">Posted & Removed Videos</button>
+        </nav>
+      </div>
+
+       <div class="nav-divider"></div>
+      <div class="nav-label gold-label">My Library</div>
+      <nav class="nav-group" aria-label="Personal Library">
+        <button type="button" class="nav-item" data-view="saved">Saved Lectures</button>
+        <button type="button" class="nav-item" data-view="notes">My Study Notes</button>
+        <button type="button" class="nav-item" data-view="history">Watch History</button>
+      </nav>
+
+      <div class="nav-divider"></div>
+      <div class="nav-label">Official Links</div>
+      <nav class="nav-group" aria-label="Official Links">
+        <a class="nav-link" href="https://www.youtube.com/@NighatHashmi" target="_blank" rel="noopener">
+          <span>Ustazah Nighat Hashmi Youtube</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="nav-link" href="https://whatsapp.com/channel/0029VaASa6T2f3EQFDZ7JV46" target="_blank" rel="noopener">
+          <span>Ustazah Nighat Hashmi WhatsApp Channel</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="nav-link" href="https://whatsapp.com/channel/0029VaUqlDaId7nWLrcs6N0o" target="_blank" rel="noopener">
+          <span>AL Noor International WhatsApp Channel</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="nav-link" href="https://whatsapp.com/channel/0029VaBqAQn9Gv7MO39IQA0F" target="_blank" rel="noopener">
+          <span>AL Noor Publications WhatsApp Channel</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="nav-link" href="https://www.youtube.com/@alnoorinternational7961" target="_blank" rel="noopener">
+          <span>AL Noor International Youtube</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="nav-link" href="https://alnoorpk.org" target="_blank" rel="noopener">
+          <span>AL Noor International Official Website</span><span class="ext-arrow">↗</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="main-content">
+      <div id="apiNotice" class="api-notice hidden"></div>
+
+      <!-- HERO FEATURED BANNER -->
+      <section id="heroSection" class="hero">
+        <div class="hero-copy">
+          <span class="pill">OFFICIAL ISLAMIC LEARNING PORTAL</span>
+          <h1>Authentic Quran & Seerah Education</h1>
+          <p>Stream the latest live lessons, structured Quran courses, and timeless reminders from Ustazah Nighat Hashmi & Al-Noor International.</p>
+          <div class="hero-actions">
+            <button type="button" id="heroWatchBtn" class="btn gold">▶ Watch Featured</button>
+            <button type="button" data-view-jump="courses" class="btn outline-light">Browse Courses</button>
+          </div>
+        </div>
+        <div id="feature" class="feature-card"></div>
+      </section>
+
+      <!-- TOPIC CHIPS -->
+      <div id="topicChips" class="chips" role="tablist">
+        <button type="button" class="chip active" data-topic="">All Topics</button>
+        <button type="button" class="chip" data-topic="Quran Legacy">Quran Legacy</button>
+        <button type="button" class="chip" data-topic="Easy Quran">Easy Quran</button>
+        <button type="button" class="chip" data-topic="Surah Al-Baqarah">Surah Al-Baqarah</button>
+        <button type="button" class="chip" data-topic="Seerah">Seerah</button>
+        <button type="button" class="chip" data-topic="Dua Zikr">Dua & Zikr</button>
+        <button type="button" class="chip" data-topic="Ramadan">Ramadan</button>
+      </div>
+
+      <!-- ADMIN SCHEDULE & PLANNER NOTEPAD VIEW -->
+      <section id="plannerSection" class="hidden">
+        <div class="planner-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;color:#133530;">Admin Video Schedule & Content Notepad</h2>
+              <p style="margin:4px 0 0;font-size:0.88rem;color:#5f706e;">Plan upcoming lectures, assign release dates, and draft talking points for AL Noor Learn.</p>
+            </div>
+            <button type="button" id="clearPlannerFormBtn" class="btn ghost sm">+ New Plan Entry</button>
+          </div>
+
+          <form id="plannerForm">
+            <input type="hidden" id="planEditId" value="" />
+            <div class="two-col-grid">
+              <div class="form-group">
+                <label for="planTitleInput">Planned Video Title *</label>
+                <input type="text" id="planTitleInput" required placeholder="e.g., Surah Al-Mulk — Lesson 4" />
+              </div>
+              <div class="form-group">
+                <label for="planDateInput">Scheduled Date & Time *</label>
+                <input type="datetime-local" id="planDateInput" required />
+              </div>
+            </div>
+
+            <div class="two-col-grid">
+              <div class="form-group">
+                <label for="planCategoryInput">Series / Category</label>
+                <select id="planCategoryInput">
+                  <option value="Quran Tafsir">Quran Tafsir</option>
+                  <option value="Easy Quran">Easy Quran</option>
+                  <option value="Seerah & Hadith">Seerah & Hadith</option>
+                  <option value="Daily Reminders">Daily Reminders</option>
+                  <option value="Live Q&A">Live Q&A</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="planStatusInput">Production Stage</label>
+                <select id="planStatusInput">
+                  <option value="Planned">Planned</option>
+                  <option value="Filming">Filming</option>
+                  <option value="Editing">Editing</option>
+                  <option value="Scheduled">Scheduled for Release</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="planNotesInput">Admin Notepad (Ayah references, script outline, thumbnail notes)</label>
+              <textarea id="planNotesInput" rows="4" placeholder="Write your lecture outline, verses to cover, or publishing checklist..."></textarea>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;">
+              <button type="submit" id="savePlanBtn" class="btn primary">Save to Schedule</button>
+            </div>
+          </form>
+        </div>
+
+        <h3 style="margin:0 0 12px;color:#133530;">Upcoming Scheduled & Planned Videos</h3>
+        <div id="plannerList" class="grid"></div>
+      </section>
+
+      <!-- VIDEO GRID HEADER -->
+      <section id="library">
+        <div class="section-head" style="display:flex;justify-content:space-between;align-items:center;margin:16px 0;">
+          <h2 id="heading" style="margin:0;">Latest & Past Lectures</h2>
+          <span id="countBadge" class="count-badge"></span>
+        </div>
+
+        <div id="status" class="status">Loading latest lectures…</div>
+        <div id="grid" class="grid"></div>
+
+        <div style="text-align:center;margin:28px 0;">
+          <button type="button" id="loadMoreBtn" class="btn primary hidden">Load Older Past Videos</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= VIDEO PLAYER MODAL ================= -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div id="modalBox" class="modal-box player-modal">
+      <div class="player-main">
+        <div class="player-wrap">
+          <iframe id="player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+          <video id="nativePlayer" class="hidden" controls playsinline></video>
+        </div>
+
+        <div class="player-info">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h3 id="mTitle" style="margin:0 0 4px;"></h3>
+              <div id="mMeta" class="meta"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="bookmarkBtn" class="btn ghost sm">Save Lecture</button>
+              <button type="button" id="shareBtn" class="btn ghost sm">Share</button>
+              <button type="button" id="theaterBtn" class="btn ghost sm">Theater</button>
+              <a id="ytExternal" href="#" target="_blank" rel="noopener" class="btn ghost sm">Open Source ↗</a>
+              <button type="button" id="close" class="btn ghost sm" aria-label="Close Player">✕</button>
+            </div>
+          </div>
+
+          <p id="mDesc" class="desc"></p>
+
+          <div class="notes-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Personal Study Notes</strong>
+              <span id="noteStatus" style="font-size:0.82rem;color:#1e5650;"></span>
+            </div>
+            <textarea id="noteInput" rows="3" placeholder="Write key takeaways, ayah references, or reflections..."></textarea>
+            <div style="text-align:right;margin-top:8px;">
+              <button type="button" id="saveNoteBtn" class="btn primary sm">Save Note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="player-side">
+        <h4 style="margin:0 0 10px;">Up Next in Queue</h4>
+        <div id="upnext" class="upnext"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ================= STUDENT AUTH & PROFILE MODAL ================= -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box auth-box" style="max-width:430px;padding:26px;position:relative;">
+      <button type="button" id="closeAuth" class="btn ghost sm" style="position:absolute;top:14px;right:14px;" aria-label="Close">✕</button>
+
+      <div style="text-align:center;margin-bottom:16px;">
+        <h2 style="margin:0;color:#1b433e;">AL Noor <span style="color:#c9a24b;">Learn</span></h2>
+        <p id="authSubtitle" style="margin:6px 0 0;font-size:0.88rem;opacity:0.8;">Sign in to sync your saved lectures & study notes</p>
+      </div>
+
+      <div id="authAlert" class="auth-alert hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="loginPass" required placeholder="Enter password" />
+            <button type="button" class="btn ghost sm toggle-pass" data-target="loginPass">Show</button>
+          </div>
+        </div>
+        <div style="text-align:right;margin-bottom:12px;">
+          <button type="button" id="toForgotBtn" class="link-btn" style="font-size:0.84rem;">Forgot password?</button>
+        </div>
+        <button type="submit" class="btn gold" style="width:100%;">Log In</button>
+        <button type="button" id="googleAuthBtn" class="btn ghost" style="width:100%;margin-top:8px;">Continue with Google</button>
+        <p style="text-align:center;font-size:0.86rem;margin-top:14px;">
+          Don't have an account? <button type="button" id="toSignupBtn" class="link-btn">Sign up free</button>
+        </p>
+      </form>
+
+      <form id="signupForm" class="hidden">
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" required placeholder="e.g. Ayesha Khan" />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="signupPass">Password (min. 6 characters)</label>
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="signupPass" required minlength="6" placeholder="Create a strong password" />
+            <button type="button" class="btn ghost sm toggle-pass" data-target="signupPass">Show</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupPassConfirm">Confirm Password</label>
+          <input type="password" id="signupPassConfirm" required minlength="6" placeholder="Re-enter password" />
+        </div>
+        <button type="submit" class="btn gold" style="width:100%;">Create Free Account</button>
+        <p style="text-align:center;font-size:0.86rem;margin-top:14px;">
+          Already registered? <button type="button" id="toLoginBtn" class="link-btn">Log in here</button>
+        </p>
+      </form>
+
+      <form id="forgotForm" class="hidden">
+        <div class="form-group">
+          <label for="forgotEmail">Registered Email Address</label>
+          <input type="email" id="forgotEmail" required placeholder="you@example.com" />
+        </div>
+        <button type="submit" class="btn primary" style="width:100%;">Send Password Reset Link</button>
+        <p style="text-align:center;font-size:0.86rem;margin-top:14px;">
+          <button type="button" id="backToLoginBtn" class="link-btn">← Back to Log In</button>
+        </p>
+      </form>
+
+      <div id="profilePanel" class="hidden">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:16px;">
+          <div style="padding:10px;background:#f1f5f9;border-radius:8px;">
+            <strong id="statSaved" style="font-size:1.2rem;">0</strong><br><small>Saved</small>
+          </div>
+          <div style="padding:10px;background:#f1f5f9;border-radius:8px;">
+            <strong id="statNotes" style="font-size:1.2rem;">0</strong><br><small>Notes</small>
+          </div>
+          <div style="padding:10px;background:#f1f5f9;border-radius:8px;">
+            <strong id="statHistory" style="font-size:1.2rem;">0</strong><br><small>Watched</small>
+          </div>
+        </div>
+        <form id="updateProfileForm">
+          <div class="form-group">
+            <label for="profileNameInput">Display Name</label>
+            <input type="text" id="profileNameInput" required />
+          </div>
+          <div class="form-group">
+            <label for="profileEmailInput">Email</label>
+            <input type="email" id="profileEmailInput" disabled />
+          </div>
+          <button type="submit" class="btn primary" style="width:100%;">Update Name</button>
+        </form>
+        <button type="button" id="sendResetFromProfileBtn" class="btn ghost" style="width:100%;margin-top:8px;">Send Password Reset Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FIXED-CREDENTIAL ADMIN LOGIN MODAL ================= -->
+  <div id="adminPortalModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminPortalTitle">
+    <div class="modal-box" style="max-width:420px;padding:24px;position:relative;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+        <div>
+          <span style="background:#c9a24b;color:#1b2a29;font-size:0.72rem;font-weight:800;padding:2px 8px;border-radius:999px;">RESTRICTED ACCESS</span>
+          <h2 id="adminPortalTitle" style="margin:6px 0 2px;font-size:1.3rem;">AL Noor Admin Login</h2>
+          <p style="margin:0;font-size:0.86rem;opacity:0.8;">Sign in with the official Admin email & password</p>
+        </div>
+        <button type="button" id="closeAdminPortal" class="btn ghost sm" aria-label="Close">✕</button>
+      </div>
+
+      <div id="adminAlert" class="auth-alert hidden"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminLoginEmail">Admin Email</label>
+          <input type="email" id="adminLoginEmail" required placeholder="alnooradmins@alwf.pk" />
+        </div>
+        <div class="form-group">
+          <label for="adminLoginPass">Admin Password</label>
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="adminLoginPass" required placeholder="••••••••" />
+            <button type="button" class="btn ghost sm toggle-pass" data-target="adminLoginPass">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn primary" style="width:100%;">Login to Admin's Workspace</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN "+ CREATE" VIDEO MODAL ================= -->
+  <div id="uploadModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-box" style="max-width:680px;padding:24px;max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h2 id="uploadModalTitle" style="margin:0;font-size:1.3rem;">＋ Create / Post Video on AL Noor Learn</h2>
+          <p style="margin:4px 0 0;font-size:0.86rem;opacity:0.8;">Publish a video file or YouTube lecture directly to the portal</p>
+        </div>
+        <button type="button" id="closeUploadModal" class="btn ghost sm" aria-label="Close">✕</button>
+      </div>
+
+      <div id="uploadAlert" class="auth-alert hidden"></div>
+
+      <div class="studio-tabs">
+        <button type="button" id="tabFileUpload" class="btn primary sm">Upload Video File</button>
+        <button type="button" id="tabLinkUpload" class="btn ghost sm">YouTube Video Link</button>
+      </div>
+
+      <form id="postVideoForm">
+        <div id="fileUploadSection" class="dropzone-box">
+          <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+          <button type="button" id="pickVideoFileBtn" class="btn primary">Select Video File (MP4, WebM, MOV)</button>
+          <div id="selectedFileInfo" style="margin-top:8px;font-size:0.86rem;opacity:0.85;">No file selected yet</div>
+          <video id="uploadPreviewVideo" class="hidden" controls style="width:100%;max-height:220px;margin-top:12px;border-radius:8px;background:#000;"></video>
+        </div>
+
+        <div id="linkUploadSection" class="form-group hidden">
+          <label for="ytLinkInput">YouTube Video URL *</label>
+          <input type="url" id="ytLinkInput" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+
+        <div class="form-group">
+          <label for="postTitleInput">Lecture Title (Required) *</label>
+          <input type="text" id="postTitleInput" required maxlength="120" placeholder="e.g., Tafsir Surah Al-Mulk | Complete Lesson" />
+        </div>
+
+        <div class="form-group">
+          <label for="postDescInput">Description</label>
+          <textarea id="postDescInput" rows="3" placeholder="Tell students what this lecture covers..."></textarea>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="form-group">
+            <label for="postCategoryInput">Course / Category</label>
+            <select id="postCategoryInput">
+              <option value="Quran Tafsir">Quran Tafsir</option>
+              <option value="Easy Quran">Easy Quran</option>
+              <option value="Seerah & Hadith">Seerah & Hadith</option>
+              <option value="Daily Reminders">Daily Reminders</option>
+              <option value="General Lecture">General Lecture</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="postVisibilityInput">Visibility</label>
+            <select id="postVisibilityInput">
+              <option value="public">Public (Everyone on AL Noor Learn)</option>
+              <option value="unlisted">Unlisted (Admins only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="thumbFileInput">Custom Thumbnail (Optional — auto-captured if left blank)</label>
+          <input type="file" id="thumbFileInput" accept="image/jpeg,image/png,image/webp" />
+          <img id="thumbPreviewImg" class="hidden" alt="Thumbnail preview" style="display:block;max-height:110px;margin-top:8px;border-radius:8px;" />
+        </div>
+
+        <div id="uploadProgressWrap" class="hidden" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:4px;">
+            <span id="uploadProgressLabel">Uploading video...</span>
+            <strong id="uploadProgressPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="uploadProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="cancelUploadBtn" class="btn ghost">Cancel</button>
+          <button type="submit" id="publishVideoBtn" class="btn primary">Publish to AL Noor Learn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
